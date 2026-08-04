@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 42 43% 94%;
+    --foreground: 21 27% 12%;
+    --card: 45 50% 98%;
+    --card-foreground: 28 27% 12%;
+    --popover: 45 50% 98%;
+    --popover-foreground: 28 27% 12%;
+    --primary: 27 42% 46%;
+    --primary-foreground: 45 50% 97%;
+    --secondary: 32 35% 88%;
+    --secondary-foreground: 28 27% 15%;
+    --muted: 36 25% 90%;
+    --muted-foreground: 28 12% 42%;
+    --accent: 32 45% 82%;
+    --accent-foreground: 28 27% 15%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 32 22% 82%;
+    --input: 32 22% 84%;
+    --ring: 27 42% 46%;
+    --radius: 0.9rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply font-sans bg-background text-foreground antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.18);
+    color: hsl(28 27% 10%);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .container-px {
+    @apply px-5 sm:px-6 lg:px-8;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-[0.72rem] font-semibold uppercase tracking-widest2 text-caramel-600;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-8 bg-caramel-400;
+  }
+
+  .eyebrow-centered {
+    @apply inline-flex items-center gap-2.5 text-[0.72rem] font-semibold uppercase tracking-widest2 text-caramel-600;
+  }
+
+  .eyebrow-centered::before,
+  .eyebrow-centered::after {
+    content: "";
+    @apply h-px w-8 bg-caramel-400;
+  }
+
+  .prose-cream p {
+    @apply text-creamtext;
+  }
+
+  /* Soft grain texture for dark surfaces */
+  .texture-grain {
+    position: relative;
+  }
+
+  .texture-grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .text-glow-title {
+    text-shadow: 0 2px 24px rgba(20, 13, 8, 0.35);
+  }
+
+  .glass-dark {
+    background: rgba(20, 13, 8, 0.55);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+    backdrop-filter: blur(18px) saturate(130%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-light {
+    background: rgba(251, 248, 242, 0.72);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+  }
+
+  .arch-frame {
+    border-radius: 999px 999px 1.5rem 1.5rem;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

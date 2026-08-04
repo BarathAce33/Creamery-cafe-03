@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://creamery-cbe.com/sitemap.xml
